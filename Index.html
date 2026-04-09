@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Huzoor-e-Wala!</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #001f4d;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  .slide {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.5s ease;
+    position: absolute;
+    top: 0;
+    left: 100%;
+  }
+  .slide.active {
+    left: 0;
+  }
+  .slide h1, .slide p {
+    text-align: center;
+    max-width: 90%;
+  }
+  .hearts {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Heart_corazon.svg/1024px-Heart_corazon.svg.png') no-repeat center;
+    background-size: contain;
+    animation: float 6s infinite;
+    opacity: 0.7;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); }
+    50% { transform: translateY(50vh) scale(1); }
+    100% { transform: translateY(-10vh) scale(0.5); }
+  }
+  .buttons {
+    position: fixed;
+    bottom: 20px;
+    display: flex;
+    gap: 20px;
+  }
+  .buttons button {
+    padding: 10px 20px;
+    background-color: #0077ff;
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="slide active">
+  <h1>✨ Happy Birthday, Huzoor-e-Wala Rabi Begum ✨</h1>
+  <p>Some stories are written by Allah, not by us… and ours is one of them.</p>
+</div>
+
+<div class="slide">
+  <h1>The Day I Saw You</h1>
+  <p>It was 13th March 2022, Lahore. My tired eyes met yours, and everything changed forever.</p>
+</div>
+
+<div class="slide">
+  <h1>Our Growing Bond</h1>
+  <p>From small smiles to long conversations, every moment with you became my favorite.</p>
+</div>
+
+<div class="slide">
+  <h1>Your Spark</h1>
+  <p>Even in playful arguments, your strength and charm stole my heart completely.</p>
+</div>
+
+<div class="slide">
+  <h1>Falling in Love</h1>
+  <p>From that day till today, I keep falling more and more. I love you, Rabail.</p>
+</div>
+
+<div class="slide">
+  <h1>Through Everything</h1>
+  <p>Misunderstandings, distance, storms — yet you stood by me. Today, I know: I love you purely, truly, entirely.</p>
+</div>
+
+<div class="slide">
+  <h1>✨ Forever Yours ✨</h1>
+  <p>Happy Birthday, my Huzoor-e-Wala Rabi Begum ❤️</p>
+</div>
+
+<div class="buttons">
+  <button onclick="prevSlide()">← Prev</button>
+  <button onclick="nextSlide()">Next →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+  }
+
+  function nextSlide() {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }
+
+  function prevSlide() {
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+  }
+
+  // Generate hearts dynamically
+  for(let i=0;i<20;i++){
+    const heart = document.createElement('div');
+    heart.classList.add('hearts');
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.animationDuration = (5 + Math.random()*5) + 's';
+    document.body.appendChild(heart);
+  }
+</script>
+
+</body>
+</html>
